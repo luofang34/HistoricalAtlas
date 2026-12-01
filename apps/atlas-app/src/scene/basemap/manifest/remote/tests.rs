@@ -34,7 +34,7 @@ fn earth_draws_sentinel_imagery_over_natural_earth_with_mapterhorn_terrain() {
     assert!(position("basemap-natural-earth-0") < position("sentinel-2-cloudless-2016"));
     assert!(position("sentinel-2-cloudless-2016") < position("graticule"));
     assert!(position("mapterhorn-terrain-hillshade") < position("graticule"));
-    let terrain = style.terrain.unwrap();
+    let terrain = style.terrain.as_ref().unwrap();
     assert_eq!(terrain.source, "mapterhorn-terrain");
     assert_eq!(value["sources"]["mapterhorn-terrain"]["type"], "raster-dem");
     assert_eq!(

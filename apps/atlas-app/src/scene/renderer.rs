@@ -8,6 +8,7 @@ use atlas_core::identity::EntityId;
 use atlas_geo::body::BodyId;
 use egui_wgpu::RenderState;
 use maplibre::{
+    RenderPlugin,
     background::BackgroundPlugin,
     coords::LatLon,
     headless::{
@@ -15,13 +16,14 @@ use maplibre::{
         map::{HeadlessMap, ProcessedLayers},
     },
     hud::NavigationHudPlugin,
+    map::TerrainPlugin,
     raster::{DefaultRasterTransferables, RasterPlugin},
     render::{
-        RenderPlugin,
         host_gpu::HostGpu,
         settings::RendererSettings,
         view_state::{CameraOptions, NavigationMode},
     },
+    terrain::DefaultDemTransferables,
     vector::{DefaultVectorTransferables, VectorPlugin},
     window::PhysicalSize,
 };
@@ -117,9 +119,7 @@ impl MapRenderer {
                 Box::new(RasterPlugin::<DefaultRasterTransferables>::default()),
                 Box::new(maplibre::hillshade::HillshadePlugin),
                 Box::new(VectorPlugin::<DefaultVectorTransferables>::default()),
-                Box::new(maplibre::terrain::TerrainPlugin::<
-                    maplibre::terrain::DefaultDemTransferables,
-                >::default()),
+                Box::new(TerrainPlugin::<DefaultDemTransferables>::default()),
                 Box::new(NavigationHudPlugin),
             ],
         )?;
