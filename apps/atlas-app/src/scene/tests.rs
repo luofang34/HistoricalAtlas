@@ -57,8 +57,9 @@ fn time_layer_keeps_undated_coordinates_out_of_deep_time_and_rotates_plate_assig
     assert!(style.validate().is_ok());
     let layers = style
         .layers
-        .into_iter()
+        .iter()
         .filter(|layer| layer.source.as_deref() == Some("observations"))
+        .cloned()
         .collect();
     let processed = maplibre::headless::map::process_geojson_layers(
         &observations,
@@ -105,8 +106,9 @@ fn event_layer_passes_through_maplibre_geojson_processing() {
     assert!(style.validate().is_ok());
     let layers = style
         .layers
-        .into_iter()
+        .iter()
         .filter(|layer| layer.id == "external-events")
+        .cloned()
         .collect();
     let processed = maplibre::headless::map::process_geojson_layers(
         &collection,

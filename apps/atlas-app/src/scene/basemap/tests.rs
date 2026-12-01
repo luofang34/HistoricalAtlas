@@ -61,8 +61,9 @@ fn projections_share_source_coordinates_and_earth_basemap_is_body_scoped() {
         );
         let layers = style
             .layers
-            .into_iter()
+            .iter()
             .filter(|layer| layer.id == "observations")
+            .cloned()
             .collect();
         let processed = maplibre::headless::map::process_geojson_layers(
             &points,
